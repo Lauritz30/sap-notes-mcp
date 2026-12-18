@@ -33,6 +33,7 @@ import {
 import { extractAttachmentText } from './attachment-text.js';
 import { parseNoteContent } from './html-utils.js';
 import { registerSupportPackageTool } from './support-package-tool.js';
+import { registerRestrictionGuardTools } from './restriction-guard/index.js';
 
 // Get the directory of this module for resolving paths
 const __filename = fileURLToPath(import.meta.url);
@@ -370,6 +371,7 @@ class SapNoteMcpServer {
     );
 
     registerSupportPackageTool(this.mcpServer, this.sapNotesClient, fn => this.withAuthRetry(fn));
+    registerRestrictionGuardTools(this.mcpServer, this.sapNotesClient, fn => this.withAuthRetry(fn));
 
     this.mcpServer.registerTool(
       'fetch_attachment',
